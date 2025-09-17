@@ -1,0 +1,59 @@
+<!-- <app-cliente></app-cliente> -->
+ <!-- <app-producto></app-producto> -->
+  <!-- <app-proveedor></app-proveedor> -->
+   <!--<app-produccion></app-produccion> -->
+    <!-- <app-almacen></app-almacen> -->
+     <!-- <app-carrito></app-carrito> -->
+<!-- <router-outlet></router-outlet> -->
+
+
+<!-- <app-cita></app-cita> -->
+ <!-- <router-outlet></router-outlet> -->
+
+ <!-- <app-libro></app-libro> -->
+ <!-- <router-outlet></router-outlet> -->
+
+ <mat-sidenav-container class="shell">
+  <mat-sidenav #drawer mode="over" class="mobile-drawer">
+    <nav class="mobile-nav" (click)="drawer.close()">
+      <a mat-list-item routerLink="/productoslist"><mat-icon>shopping_cart</mat-icon> Compras</a>
+      <a mat-list-item routerLink="/clientes"><mat-icon>people</mat-icon> Cliente</a>
+      <a mat-list-item routerLink="/bodega"><mat-icon>store</mat-icon> Bodega</a>
+      <a mat-list-item routerLink="/almacen"><mat-icon>inventory_2</mat-icon> Almacen</a>
+      <a mat-list-item routerLink="/productos"><mat-icon>medication</mat-icon> Productos</a>
+      <a mat-list-item routerLink="/proveedor"><mat-icon>warehouse</mat-icon> Proveedores</a>
+      <a mat-list-item routerLink="/produccion"><mat-icon>vaccines</mat-icon> Produccion</a>      
+    </nav>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary" class="topbar">
+      <button mat-icon-button class="menu-btn" (click)="drawer.toggle()" aria-label="Abrir menú">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <a mat-button class="brand" routerLink="/productoslist">
+        <mat-icon class="brand-logo" fontSet="material-icons-outlined" fontIcon="menu_book"></mat-icon>
+        <span class="brand-name">Pharmadevs S.A.</span>
+      </a>
+
+      <nav class="links">
+        <a mat-list-item routerLink="/clientes"><mat-icon>people</mat-icon> Cliente</a>
+        <a mat-list-item routerLink="/bodega"><mat-icon>store</mat-icon> Bodega</a>
+        <a mat-list-item routerLink="/almacen"><mat-icon>inventory_2</mat-icon> Almacen</a>
+        <a mat-list-item routerLink="/productos"><mat-icon>medication</mat-icon> Productos</a>
+        <a mat-list-item routerLink="/proveedor"><mat-icon>warehouse</mat-icon> Proveedores</a>
+        <a mat-list-item routerLink="/produccion"><mat-icon>vaccines</mat-icon> Produccion</a>  
+      </nav>
+
+      <span class="spacer"></span>
+
+      <a mat-stroked-button color="accent" routerLink="/carrito" class="cart-btn">
+        <mat-icon>shopping_cart</mat-icon><span>Carrito</span>
+      </a>
+    </mat-toolbar>
+
+    <!-- AQUÍ va el contenido de cada página -->
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>
